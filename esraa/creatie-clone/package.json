@@ -1,0 +1,22 @@
+{
+  "name": "creatie-clone",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:sass": "sass src/scss/main.scss dist/css/_pre-tailwind.css --no-source-map --quiet-deps",
+    "build:css": "npm run build:sass && tailwindcss -i dist/css/_pre-tailwind.css -o dist/css/style.css --minify",
+    "build:js": "cp src/js/main.js dist/js/main.js",
+    "build": "npm run build:css && npm run build:js",
+    "watch:sass": "sass src/scss/main.scss dist/css/_pre-tailwind.css --watch --no-source-map --quiet-deps",
+    "watch:css": "tailwindcss -i dist/css/_pre-tailwind.css -o dist/css/style.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.5.6",
+    "sass": "^1.104.0",
+    "tailwindcss": "^3.4.19"
+  }
+}

@@ -1,0 +1,156 @@
+.hero {
+  position: relative;
+  padding-top: 7rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__scene {
+  position: relative;
+  margin-inline: 1rem;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(180deg, #6fa4d1 0%, #a9c9e0 35%, #cfe0c2 55%, #b7cf6e 75%, #96b850 100%);
+
+  @media (min-width: 900px) {
+    min-height: 760px;
+  }
+}
+
+// soft cloud blobs made of layered radial-gradients
+.hero__cloud {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(520px, 70%);
+  aspect-ratio: 16/9;
+  z-index: 1;
+  background:
+    radial-gradient(closest-side, #fff 82%, transparent 100%) 20% 60%/40% 70% no-repeat,
+    radial-gradient(closest-side, #fff 82%, transparent 100%) 55% 40%/55% 90% no-repeat,
+    radial-gradient(closest-side, #fff 82%, transparent 100%) 78% 65%/35% 60% no-repeat;
+  filter: blur(0.5px) drop-shadow(0 30px 40px rgba(20, 40, 70, 0.18));
+  opacity: 0.95;
+}
+
+.hero__hill {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 46%;
+  bottom: -6%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 1;
+}
+
+.hero__hill--back {
+  background: #a9c25b;
+  bottom: 2%;
+  height: 40%;
+  opacity: 0.85;
+}
+
+.hero__hill--front {
+  background: linear-gradient(180deg, #b7cf5e 0%, #93af3f 100%);
+  height: 34%;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  padding: 2rem 1.5rem 3rem;
+
+  @media (min-width: 900px) {
+    padding: 3rem 4rem 4rem;
+  }
+}
+
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(13, 27, 23, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.hero__avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: $lime;
+  color: $ink;
+}
+
+.hero__headline {
+  color: #fff;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-weight: 800;
+  text-shadow: 0 4px 30px rgba(10, 20, 15, 0.25);
+  max-width: 16ch;
+}
+
+.hero__gallery {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0 1.5rem 2rem;
+  overflow: hidden;
+
+  @media (min-width: 900px) {
+    padding: 0 4rem 2.5rem;
+  }
+}
+
+.hero__thumb {
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 110px;
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(4px);
+}
+
+.hero__thumb--accent {
+  background: conic-gradient(from 120deg, #ff6b57, #ffd166, #d7fb52, #6fd6a8, #6fa4d1, #ff6b57);
+  border: none;
+}
+
+.hero__marquee {
+  position: relative;
+  z-index: 3;
+  border-top: 1.5px dashed rgba(255,255,255,0.4);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @media (min-width: 900px) {
+    padding: 1rem 4rem;
+  }
+}

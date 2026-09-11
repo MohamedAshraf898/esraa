@@ -1,0 +1,99 @@
+.projects {
+  position: relative;
+  background: $night;
+  color: $cream;
+  padding: 6rem 0 5.5rem;
+  overflow: hidden;
+}
+
+.projects__heading {
+  color: #fff;
+  max-width: 14ch;
+}
+
+.project-grid {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 760px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.project-card {
+  background: #fff;
+  border-radius: $radius-lg;
+  padding: 0.75rem 0.75rem 1.25rem;
+  box-shadow: $shadow-card;
+  color: $ink;
+  transition: transform 0.4s $ease-out-soft, box-shadow 0.4s;
+
+  &:hover {
+    transform: translateY(-8px) scale(1.015);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.45);
+  }
+
+  &:nth-child(odd)  { transform: rotate(-1.2deg); }
+  &:nth-child(even) { transform: rotate(1.2deg); }
+
+  &:hover { transform: translateY(-8px) scale(1.015) rotate(0deg); }
+}
+
+.project-card__chrome {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.6rem 0.75rem;
+}
+
+.project-card__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+
+  &:nth-child(1) { background: #ff5f57; }
+  &:nth-child(2) { background: #febc2e; }
+  &:nth-child(3) { background: #28c840; }
+}
+
+.project-card__media {
+  border-radius: 1rem;
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.25) 100%);
+}
+
+.project-card__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1rem 0.75rem 0.25rem;
+  gap: 1rem;
+}
+
+.project-card__name {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.project-card__meta {
+  font-size: 0.75rem;
+  color: rgba($ink, 0.55);
+  text-align: right;
+  line-height: 1.5;
+}
+
+// distinct placeholder gradients per card
+.media--1 { background: linear-gradient(135deg, #ffb199, #ff6b57 60%, #2b2118); }
+.media--2 { background: linear-gradient(135deg, #d7c3ff, #8f7bd6 55%, #2a2140); }
+.media--3 { background: linear-gradient(135deg, #ffd1e6, #ff8fb3 55%, #3a1a2a); }
+.media--4 { background: linear-gradient(135deg, #c7f2c2, #6fb86a 60%, #16321a); }
+.media--5 { background: linear-gradient(135deg, #bcdcf5, #6fa4d1 60%, #14263a); }

@@ -1,0 +1,93 @@
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+
+  &.is-scrolled {
+    background: rgba($cream, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px -16px rgba($ink, 0.3);
+    padding-block: 0.7rem;
+  }
+}
+
+.site-nav__brand {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.site-nav__links {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+
+  @media (min-width: 860px) {
+    display: flex;
+  }
+
+  a {
+    position: relative;
+    padding-bottom: 2px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background: $ink;
+      transition: width 0.25s $ease-out-soft;
+    }
+
+    &:hover::after { width: 100%; }
+  }
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: $ink;
+  color: $cream;
+
+  @media (min-width: 860px) {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: $ink;
+  color: $cream;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.75rem;
+  font-family: "Sora", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  transform: translateY(-100%);
+  transition: transform 0.45s $ease-out-soft;
+
+  &.is-open {
+    transform: translateY(0);
+  }
+}

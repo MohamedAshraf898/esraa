@@ -1,0 +1,31 @@
+// ---------------------------------------------
+// Design tokens (mirrors tailwind.config.js)
+// ---------------------------------------------
+$ink: #101614;
+$night: #0d1b17;
+$cream: #faf8f2;
+$lime: #d7fb52;
+$coral: #ff6b57;
+
+$pink-soft: #ffd7e2;
+$butter-soft: #f3e6a3;
+$sky-soft: #bcdcf5;
+$mint-soft: #c9f2dc;
+
+$radius-lg: 1.75rem;
+$radius-md: 1.25rem;
+$radius-sm: 0.85rem;
+
+$shadow-card: 0 20px 45px -18px rgba($ink, 0.35);
+$shadow-pop: 0 10px 30px -10px rgba($ink, 0.25);
+
+$ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+@mixin tilt($deg) {
+  transform: rotate($deg);
+}
+
+@mixin hand-drawn-border($color: $ink, $width: 2px) {
+  border: $width solid $color;
+  border-radius: $radius-md;
+}

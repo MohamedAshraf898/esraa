@@ -1,0 +1,61 @@
+.cta {
+  margin: 0 1rem 1.5rem;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,0.25), transparent 60%),
+    linear-gradient(180deg, #6fa4d1 0%, #a9c9e0 30%, #cfe0c2 55%, #b7cf6e 78%, #96b850 100%);
+  padding: 3rem 1.5rem;
+
+  @media (min-width: 860px) {
+    padding: 4rem;
+    min-height: 480px;
+  }
+}
+
+.cta__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+  color: #fff;
+}
+
+.cta__tags {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.cta__tag {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(4px);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cta__heading {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 800;
+  text-shadow: 0 4px 24px rgba(10,20,15,0.25);
+}
+
+.cta__lede {
+  margin-top: 0.85rem;
+  color: rgba(255,255,255,0.9);
+  font-size: 1.05rem;
+}
+
+.cta__actions {
+  margin-top: 2rem;
+}
